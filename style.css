@@ -67,3 +67,256 @@ body {
   font-weight: 600;
   text-decoration: none;
 }
+
+/* ---------- Responsive ---------- */
+
+/* Fluid sizing for all screens */
+.navbar {
+  padding: 0 clamp(8px, 1.5vw, 20px);
+}
+
+.logo {
+  font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .navbar {
+    height: 60px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .navbar {
+    height: 52px;
+  }
+
+  .profile-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .profile-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .profile-text {
+    font-size: 0.6rem;
+  }
+}
+
+/* ---------- Profile card (popup) ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  max-height: 100%;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px 24px 24px;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: pop 0.2s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.card-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #043927;
+  cursor: pointer;
+}
+
+.card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e3e3e3;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #6fdad0;
+  color: #043927;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #043927;
+}
+
+.card-welcome {
+  margin: 14px 0 18px;
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.card-avatar {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6fdad0, #1f9d7a);
+  border: 3px solid #d9efe3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-avatar svg {
+  width: 64px;
+  height: 64px;
+  margin-top: 14px;
+  fill: #043927;
+}
+
+.card-person {
+  color: #043927;
+  font-size: 1.3rem;
+}
+
+.card-job {
+  color: #666;
+  margin: 2px 0 12px;
+}
+
+.card-skills {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.card-skills li {
+  background: #d9efe3;
+  color: #043927;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.card-connections {
+  text-align: left;
+  border-top: 1px solid #e3e3e3;
+  padding-top: 12px;
+  margin-bottom: 16px;
+}
+
+.card-connections h3 {
+  color: #043927;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.card-connections ul {
+  list-style: none;
+}
+
+.card-connections li {
+  padding: 5px 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.card-connections li::before {
+  content: "• ";
+  color: #1f9d7a;
+}
+
+.card-download {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #043927;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.card-download:hover {
+  background: #1f9d7a;
+}
+
+/* Social icons in connections */
+.social {
+  display: flex;
+  gap: 12px;
+  margin: 4px 0 10px;
+}
+
+.social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: transform 0.2s;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-link:hover {
+  transform: translateY(-3px);
+}
+
+.social-link.insta {
+  background: linear-gradient(45deg, #f9a03f, #dd2a7b 55%, #8134af);
+}
+
+.social-link.linkedin {
+  background: #0a66c2;
+}
+
+.social-link.github {
+  background: #24292f;
+}
