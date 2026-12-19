@@ -9,13 +9,14 @@
 <body>
   <nav class="navbar">
     <a href="#" class="logo" aria-label="AveFold home"><img src="assets/avefold-wordmark.png" alt="AveFold"></a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
-      <span class="theme-label">Day</span>
-      <span class="theme-track" aria-hidden="true">
-        <span class="theme-thumb">☀</span>
-      </span>
-      <span class="theme-label">Dark</span>
-    </button>
+    <div class="theme-control">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <span class="theme-track" aria-hidden="true">
+          <span class="theme-thumb">&#9728;</span>
+        </span>
+      </button>
+      <span class="theme-caption" id="themeCaption">Day mode</span>
+    </div>
     <a href="#" class="profile" aria-label="Profile">
       <span class="profile-icon">
         <svg viewBox="0 0 24 24" aria-hidden="true">

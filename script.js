@@ -5,6 +5,7 @@ const downloadBtn = document.getElementById('downloadId');
 const card = document.querySelector('.card');
 const flipBtn = document.getElementById('flipBtn');
 const themeToggle = document.getElementById('themeToggle');
+const themeCaption = document.getElementById('themeCaption');
 
 // Persist the visitor's theme preference between page loads.
 const savedTheme = localStorage.getItem('avefold-theme');
@@ -13,7 +14,8 @@ document.documentElement.dataset.theme = initialTheme;
 
 function updateThemeButton() {
   const dark = document.documentElement.dataset.theme === 'dark';
-  themeToggle.querySelector('.theme-thumb').textContent = dark ? '☾' : '☀';
+  themeToggle.querySelector('.theme-thumb').textContent = dark ? '\u263E' : '\u2600';
+  themeCaption.textContent = dark ? 'Dark mode' : 'Day mode';
   themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   themeToggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
 }
